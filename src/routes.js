@@ -50,7 +50,7 @@ async function getStats(platform) {
 
 // MARK: Endpoint
 router.get("/api/stats/:platform",
-    param("platform").isIn(["discordservers", "discordusers", "bluesky", "twitter"]).withMessage("Invalid platform"),
+    param("platform").isIn(["discordservers", "discordusers", "bluesky", "twitter", "telegram"]).withMessage("Invalid platform"),
     async (req, res) => {
         const platform = req.params.platform;
         const errors = validationResult(req);
@@ -74,27 +74,27 @@ router.get("/api/stats/:platform",
             return res.status(500).json({ error: "Database error" });
         }
 
+        response.message = stats ? `${stats}` : "No data";
         switch (platform) {
             case "discordservers":
                 response.label = "Discord Servers";
-                response.message = stats ? `${stats}` : "No data";
                 response.color = "#5865f2";
                 break;
             case "discordusers":
                 response.label = "Discord Users";
-                response.message = stats ? `${stats}` : "No data";
                 response.color = "#5865f2";
                 break;
             case "bluesky":
                 response.label = "Followers on Bluesky"
-                response.message = stats ? `${stats}` : "No data";
                 response.color = "#0285ff";
                 break;
             case "twitter":
                 response.label = "Followers on X"
-                response.message = stats ? `${stats}` : "No data";
                 response.color = "#211f2d";
                 break;
+            case "telegram":
+                response.label = "Subscribers on Telegram"
+                response.color = "#0088CC";
         }
         cache.set(platform, response);
         res.json(response);

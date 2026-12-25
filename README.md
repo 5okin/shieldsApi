@@ -11,6 +11,8 @@ This is a API that retrieves social media statistics from MongoDB. It is designe
     <img src="https://img.shields.io/endpoint?url=https://shieldsapi.fly.dev/api/stats/twitter&style=for-the-badge&logo=x"></a>
   <a href="https://bsky.app/profile/mercurybot.bsky.social">
     <img src="https://img.shields.io/endpoint?url=https://shieldsapi.fly.dev/api/stats/bluesky&style=for-the-badge&logo=bluesky"></a>
+  <a href="https://bsky.app/profile/mercurybot.bsky.social">
+    <img src="https://img.shields.io/endpoint?url=https://shieldsapi.fly.dev/api/stats/telegram&style=for-the-badge&logo=telegram"></a>
 </div>
 
 note: It is only accesible from shields.io IPs 
